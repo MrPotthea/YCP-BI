@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <title>Report View | AdminBSB - Material Design</title>
+    <!-- Favicon-->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&subset=latin,cyrillic-ext" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" type="text/css">
+
+    <!-- Bootstrap Core Css -->
+    <link href="../../plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
+
+    <!-- Waves Effect Css -->
+    <link href="../../plugins/node-waves/waves.css" rel="stylesheet" />
+
+    <!-- Animation Css -->
+    <link href="../../plugins/animate-css/animate.css" rel="stylesheet" />
+
+    <!-- Custom Css -->
+    <link href="../../css/style.css" rel="stylesheet">
+
+    <!-- AdminBSB Themes. You can choose a theme from css/themes instead of get all themes -->
+    <link href="../../css/themes/all-themes.css" rel="stylesheet" />
+    
+    <style>
+        /* ===== REPORT VIEW SPECIFIC STYLES ===== */
+        .report-view-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px 20px;
+            margin-top: 10px;
+            font-family: 'Roboto', Arial, sans-serif;
+            font-size: 13px;
+            color: #333;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .report-view-container .breadcrumb-path {
+            font-size: 13px;
+            color: #1e88e5;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .report-view-container .breadcrumb-path a {
+            color: #1e88e5;
+            text-decoration: none;
+        }
+        .report-view-container .breadcrumb-path a:hover {
+            text-decoration: underline;
+        }
+        .report-view-container .breadcrumb-path .separator {
+            color: #999;
+            margin: 0 6px;
+        }
+        .report-view-container .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px 20px;
+        }
+        .report-view-container .form-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .report-view-container .form-group label {
+            font-weight: 500;
+            color: #555;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+        .report-view-container .form-group input[type="text"],
+        .report-view-container .form-group select {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            outline: none;
+            background: #fafafa;
+        }
+        .report-view-container .form-group input[type="text"]:focus,
+        .report-view-container .form-group select:focus {
+            border-color: #1e88e5;
+            background: #fff;
+        }
+        .report-view-container .form-group input[type="text"] {
+            width: 120px;
+        }
+        .report-view-container .form-group .calendar-icon {
+            color: #999;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .report-view-container .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 15px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+        .report-view-container .toolbar label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 0;
+        }
+        .report-view-container .toolbar select {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            outline: none;
+            background: #fafafa;
+            min-width: 100px;
+        }
+        .report-view-container .toolbar select:focus {
+            border-color: #1e88e5;
+            background: #fff;
+        }
+        .report-view-container .toolbar .btn-action {
+            padding: 4px 16px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .report-view-container .toolbar .btn-action:hover {
+            background: #e0e0e0;
+            border-color: #aaa;
+        }
+        .report-view-container .toolbar .btn-action .material-icons {
+            font-size: 16px;
+        }
+        .report-view-container .placeholder-message {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+            font-size: 15px;
+            font-style: italic;
+        }
+        .report-view-container .placeholder-message .material-icons {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        /* Card styling */
+        .card {
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1) !important;
+            margin-bottom: 20px !important;
+            border-radius: 4px;
+        }
+        .card .body {
+            padding: 20px;
+        }
+
+        /* Top Bar Icons */
+        .navbar-nav > li > a .material-icons {
+            font-size: 20px;
+        }
+
+        /* Back button style */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1e88e5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+        .back-btn .material-icons {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body class="theme-red">
+    <!-- Page Loader -->
+    <div class="page-loader-wrapper">
+        <div class="loader">
+            <div class="preloader">
+                <div class="spinner-layer pl-red">
+                    <div class="circle-clipper left"><div class="circle"></div></div>
+                    <div class="circle-clipper right"><div class="circle"></div></div>
+                </div>
+            </div>
+            <p>Please wait...</p>
+        </div>
+    </div>
+    
+    <div class="overlay"></div>
+    
+    <!-- Top Bar -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a href="javascript:void(0);" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false"></a>
+                <a href="javascript:void(0);" class="bars"></a>
+                <a class="navbar-brand" href="../../index.html">ADMINBSB - MATERIAL DESIGN</a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    
+                    <!-- 1. Icon Charts -->
+                    <li>
+                        <a href="javascript:void(0);" title="Charts">
+                            <i class="material-icons">bar_chart</i>
+                        </a>
+                    </li>
+                    
+                    <!-- 2. Dropdown Switch Page -->
+                    <li class="dropdown">
+                        <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" title="Switch Page">
+                            <i class="material-icons">apps</i> <span class="hidden-xs">Pages</span> <i class="material-icons" style="font-size: 16px;">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="header">SELECT A PAGE</li>
+                            <li class="body">
+                                <ul class="menu">
+                                    <li><a href="../../index.html"><i class="material-icons">home</i> Main Dashboard</a></li>
+                                    <li><a href="viewreport.html"><i class="material-icons">assessment</i> View Reports Directory</a></li>
+                                    <li><a href="javascript:void(0);"><i class="material-icons">bar_chart</i> Charts & Analytics</a></li>
+                                    <li><a href="javascript:void(0);"><i class="material-icons">people</i> User Management</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="javascript:void(0);" class="js-search" data-close="true"><i class="material-icons">search</i></a></li>
+                    <li class="pull-right"><a href="javascript:void(0);" class="js-right-sidebar" data-close="true"><i class="material-icons">more_vert</i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <section>
+        <!-- Left Sidebar -->
+        <aside id="leftsidebar" class="sidebar">
+            <div class="user-info">
+                <div class="image">
+                    <img src="../../images/user.png" width="48" height="48" alt="User" />
+                </div>
+                <div class="info-container">
+                    <div class="name" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">John Doe</div>
+                    <div class="email">john.doe@example.com</div>
+                </div>
+            </div>
+            <div class="menu">
+                <ul class="list">
+                    <li class="header">MAIN NAVIGATION</li>
+                    <li>
+                        <a href="../../index.html">
+                            <i class="material-icons">dashboard</i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="viewreport.html">
+                            <i class="material-icons">assessment</i>
+                            <span>View Report</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);">
+                            <i class="material-icons">people</i>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="legal">
+                <div class="copyright">
+                    &copy; 2016 - 2017 <a href="javascript:void(0);">AdminBSB</a>.
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Right Sidebar (Skins) -->
+        <aside id="rightsidebar" class="right-sidebar">
+            <ul class="nav nav-tabs tab-nav-right" role="tablist">
+                <li role="presentation" class="active"><a href="#skins" data-toggle="tab">SKINS</a></li>
+            </ul>
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane fade in active" id="skins">
+                    <ul class="demo-choose-skin">
+                        <li data-theme="red" class="active"><div class="red"></div><span>Red</span></li>
+                        <li data-theme="blue"><div class="blue"></div><span>Blue</span></li>
+                        <li data-theme="green"><div class="green"></div><span>Green</span></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content">
+        <div class="container-fluid">
+            
+            <!-- Back to Directory -->
+            <a href="viewreport.html" class="back-btn">
+                <i class="material-icons">arrow_back</i> Back to Report Directory
+            </a>
+
+            <div class="block-header">
+                <h2>REPORT VIEW <small>01-Disbursement over the Month</small></h2>
+            </div>
+
+            <div class="row clearfix">
+                <div class="col-xs-12">
+                    <div class="card">
+                        <div class="body">
+                            <div class="report-view-container">
+                                
+                                <!-- Breadcrumb -->
+                                <div class="breadcrumb-path">
+                                    <a href="#">Home</a> <span class="separator">&gt;</span>
+                                    <a href="#">Shared Folders</a> <span class="separator">&gt;</span>
+                                    <a href="#">06-MGT Report</a> <span class="separator">&gt;</span>
+                                    <span>1.Disbursement over the Month</span>
+                                </div>
+
+                                <!-- Row 1: From Date / As Date / BRANCH -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>From Date :</label>
+                                        <input type="text" value="01-Jan-2026" readonly>
+                                        <i class="material-icons calendar-icon">calendar_today</i>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>As Date :</label>
+                                        <input type="text" value="31-Dec-2026" readonly>
+                                        <i class="material-icons calendar-icon">calendar_today</i>
+                                    </div>
+                                    <div class="form-group" style="margin-left: auto;">
+                                        <label>BRANCH:</label>
+                                        <select id="branchSelect">
+                                            <option value="all">All</option>
+                                            <option value="pp">Phnom Penh</option>
+                                            <option value="sr">Siem Reap</option>
+                                            <option value="bb">Battambang</option>
+                                            <option value="shv">Sihanoukville</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Rate / User Bt -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Rate:</label>
+                                        <input type="text" value="4000" style="width: 80px;">
+                                    </div>
+                                    <div class="form-group" style="margin-left: auto;">
+                                        <label>User Bt:</label>
+                                        <select id="userSelect">
+                                            <option value="it3">it3</option>
+                                            <option value="admin">admin</option>
+                                            <option value="user">user</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Toolbar -->
+                                <div class="toolbar">
+                                    <label>Template</label>
+                                    <select id="templateSelect">
+                                        <option value="new">New Template</option>
+                                        <option value="standard">Standard</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                    <select id="formatSelect">
+                                        <option value="html">HTML</option>
+                                        <option value="pdf">PDF</option>
+                                        <option value="excel">Excel</option>
+                                    </select>
+                                    <button class="btn-action" id="btnView">
+                                        <i class="material-icons">visibility</i> View
+                                    </button>
+                                    <button class="btn-action" id="btnExport">
+                                        <i class="material-icons">file_download</i> Export
+                                    </button>
+                                </div>
+
+                                <!-- Placeholder for report data -->
+                                <div class="placeholder-message" id="reportPlaceholder">
+                                    <i class="material-icons">insert_chart_outlined</i>
+                                    Report data will be displayed here after clicking "View".
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Jquery Core Js -->
+    <script src="../../plugins/jquery/jquery.min.js"></script>
+
+    <!-- Bootstrap Core Js -->
+    <script src="../../plugins/bootstrap/js/bootstrap.js"></script>
+
+    <!-- Select Plugin Js -->
+    <script src="../../plugins/bootstrap-select/js/bootstrap-select.js"></script>
+
+    <!-- Slimscroll Plugin Js -->
+    <script src="../../plugins/jquery-slimscroll/jquery.slimscroll.js"></script>
+
+    <!-- Waves Effect Plugin Js -->
+    <script src="../../plugins/node-waves/waves.js"></script>
+
+    <!-- Custom Js -->
+    <script src="../../js/admin.js"></script>
+
+    <!-- ===== REPORT VIEW SCRIPT ===== -->
+    <script>
+        $(document).ready(function() {
+            
+            // View button handler
+            $('#btnView').on('click', function() {
+                var branch = $('#branchSelect option:selected').text();
+                var user = $('#userSelect').val();
+                var template = $('#templateSelect option:selected').text();
+                var format = $('#formatSelect').val();
+                
+                // Simulate loading data
+                var $placeholder = $('#reportPlaceholder');
+                $placeholder.html(`
+                    <div style="text-align: left; padding: 20px;">
+                        <div style="background: #f5f5f5; border-radius: 4px; padding: 15px; margin-bottom: 15px;">
+                            <strong style="color: #333;">Report Parameters:</strong>
+                            <ul style="margin: 8px 0 0 20px; color: #555;">
+                                <li>Branch: <strong>${branch}</strong></li>
+                                <li>User: <strong>${user}</strong></li>
+                                <li>Template: <strong>${template}</strong></li>
+                                <li>Format: <strong>${format.toUpperCase()}</strong></li>
+                            </ul>
+                        </div>
+                        <div style="border: 1px dashed #ccc; border-radius: 4px; padding: 30px; text-align: center; color: #999;">
+                            <i class="material-icons" style="font-size: 40px; display: block; margin-bottom: 8px; color: #ddd;">table_chart</i>
+                            Report data table would be rendered here.<br>
+                            <span style="font-size: 12px;">(Demo: This is where the actual report grid/table would appear)</span>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // Export button handler
+            $('#btnExport').on('click', function() {
+                var branch = $('#branchSelect option:selected').text();
+                var format = $('#formatSelect').val();
+                
+                // Simulate export notification
+                var $btn = $(this);
+                var originalHtml = $btn.html();
+                $btn.html('<i class="material-icons">hourglass_empty</i> Exporting...');
+                $btn.prop('disabled', true);
+                
+                setTimeout(function() {
+                    $btn.html('<i class="material-icons">check_circle</i> Exported!');
+                    $btn.css('background', '#e8f5e9').css('border-color', '#81c784');
+                    
+                    // Show a simple alert simulation (could be replaced with a toast)
+                    alert('Report exported successfully!\n\nFormat: ' + format.toUpperCase() + '\nBranch: ' + branch);
+                    
+                    setTimeout(function() {
+                        $btn.html(originalHtml);
+                        $btn.prop('disabled', false);
+                        $btn.css('background', '').css('border-color', '');
+                    }, 1500);
+                }, 800);
+            });
+
+            // Calendar icon click simulation
+            $('.calendar-icon').on('click', function() {
+                var $input = $(this).siblings('input[type="text"]');
+                var currentVal = $input.val();
+                // Simple toggle between two dates as a demo
+                if (currentVal === '01-Jan-2026') {
+                    $input.val('01-Feb-2026');
+                } else if (currentVal === '31-Dec-2026') {
+                    $input.val('31-Jan-2027');
+                } else {
+                    $input.val('01-Jan-2026');
+                }
+            });
+
+            // Initialize tooltips (if any)
+            $('[title]').tooltip();
+        });
+    </script>
+</body>
+
+</html>
